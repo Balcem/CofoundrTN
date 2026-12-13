@@ -5,12 +5,11 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from cofoundr.config import ROOT
+from cofoundr.config import ROOT, env
 
 
 class JsonFormatter(logging.Formatter):
@@ -29,13 +28,13 @@ def app_logger() -> logging.Logger:
         h = logging.StreamHandler(sys.stdout)
         h.setFormatter(JsonFormatter())
         log.addHandler(h)
-        log.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
+        log.setLevel(env("LOG_LEVEL", "INFO"))
         log.propagate = False
     return log
 
 
 def log_dir() -> Path:
-    d = Path(os.environ.get("PREDICTION_LOG_DIR", str(Path(os.environ.get("DATA_DIR", ROOT / "data")) / "monitoring")))
+    d = Path(env("PREDICTION_LOG_DIR", str(Path(env("DATA_DIR", ROOT / "data")) / "monitoring")))
     d.mkdir(parents=True, exist_ok=True)
     return d
 

@@ -1,6 +1,6 @@
 # Monitoring report (prod)
 
-Generated 2026-12-13T21:42:29+00:00 on 500 logged predictions (reference: 532 rows, test set).
+Generated 2026-12-13T22:18:12+00:00 on 500 logged predictions (reference: 532 rows, test set).
 
 **Status: retraining recommended**
 

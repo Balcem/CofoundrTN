@@ -4,7 +4,8 @@ Rows come from the held-out test set (or are shifted with --drift to trigger the
 A share of the predictions receives its ground-truth label through /feedback, as the real label
 would arrive 30 days after the renewal date.
 
-Usage: python manage.py simulate-traffic --url http://localhost:8100 --n 500 [--drift] [--feedback 0.5]"""
+Usage: python manage.py simulate-traffic [--url http://localhost:8100] --n 500 [--drift] [--feedback 0.5]
+Inside the orchestrator container the default URL is http://serving-prod:8100 (from SERVING_URLS)."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +16,15 @@ import httpx
 import numpy as np
 import pandas as pd
 
+from cofoundr.config import env
 from cofoundr.pipeline.common import params, path
+
+
+def default_url() -> str:
+    """SIMULATE_URL, else the first of SERVING_URLS (set in the orchestrator container to http://serving-prod:8100,...),
+    else the prod API on this machine."""
+    urls = [u.strip() for u in env("SERVING_URLS", "").split(",") if u.strip()]
+    return env("SIMULATE_URL", urls[0] if urls else "http://localhost:8100")
 
 
 def shift(df: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
@@ -29,7 +38,7 @@ def shift(df: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
 
 def main(argv: list[str] | None = None) -> dict:
     a = argparse.ArgumentParser()
-    a.add_argument("--url", default="http://localhost:8100")
+    a.add_argument("--url", default=default_url(), help="API to call (default: SIMULATE_URL, first of SERVING_URLS, or http://localhost:8100)")
     a.add_argument("--n", type=int, default=300)
     a.add_argument("--drift", action="store_true")
     a.add_argument("--feedback", type=float, default=0.5, help="share of predictions that receive their label")

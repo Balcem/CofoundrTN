@@ -17,7 +17,7 @@ os.environ["LLM_BASE_URL"] = ""
 os.environ["TOOL_TRANSPORT"] = "local"
 os.environ.pop("DATABASE_URL", None)
 os.environ.pop("QDRANT_URL", None)
-os.environ["MLFLOW_TRACKING_URI"] = f"sqlite:///{Path(_tmp) / 'mlflow.db'}"
+os.environ["MLFLOW_TRACKING_URI"] = "sqlite:///" + (Path(_tmp) / "mlflow.db").resolve().as_posix()
 # MLOps pipeline and serving API: everything in the temporary folder, not in the repository
 os.environ["PIPELINE_WORKDIR"] = _tmp
 os.environ["APP_ENV"] = "test"

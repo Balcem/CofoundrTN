@@ -6,7 +6,6 @@ Order: (1) MLflow Model Registry, models:/<MODEL_NAME>@<MODEL_ALIAS> (staging us
 from __future__ import annotations
 
 import json
-import os
 import threading
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -14,7 +13,7 @@ from pathlib import Path
 
 import joblib
 
-from cofoundr.config import ROOT
+from cofoundr.config import ROOT, default_mlflow_uri, env
 
 DEFAULT_FEATURES = ["tenure_days", "price_pct", "auto_renew", "n_cancellations", "activity_pct", "activity_trend", "discount_ratio"]
 
@@ -32,10 +31,10 @@ class LoadedModel:
 
 class ModelStore:
     def __init__(self) -> None:
-        self.name = os.environ.get("MODEL_NAME", "cofoundr-churn")
-        self.alias = os.environ.get("MODEL_ALIAS", "production")
-        self.path = Path(os.environ.get("MODEL_PATH", str(ROOT / "models" / "production" / "model.joblib")))
-        self.source = os.environ.get("MODEL_SOURCE", "auto")  # auto | mlflow | file
+        self.name = env("MODEL_NAME", "cofoundr-churn")
+        self.alias = env("MODEL_ALIAS", "production")
+        self.path = Path(env("MODEL_PATH", str(ROOT / "models" / "production" / "model.joblib")))
+        self.source = env("MODEL_SOURCE", "auto")  # auto | mlflow | file
         self.current: LoadedModel | None = None
         self.last_error: str | None = None
         self._lock = threading.Lock()
@@ -45,7 +44,7 @@ class ModelStore:
         import mlflow.sklearn
         from mlflow import MlflowClient
 
-        uri = os.environ.get("MLFLOW_TRACKING_URI") or f"sqlite:///{Path(os.environ.get('DATA_DIR', ROOT / 'data')) / 'mlflow.db'}"
+        uri = env("MLFLOW_TRACKING_URI") or default_mlflow_uri()
         mlflow.set_tracking_uri(uri)
         v = MlflowClient().get_model_version_by_alias(self.name, self.alias)
         model = mlflow.sklearn.load_model(f"models:/{self.name}@{self.alias}")

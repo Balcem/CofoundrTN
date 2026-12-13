@@ -1,7 +1,7 @@
 {
   "env": "prod",
-  "generated_at": "2026-12-13T21:42:29+00:00",
-  "generated_ts": 1797198149.5967638,
+  "generated_at": "2026-12-13T22:18:12+00:00",
+  "generated_ts": 1797200292.2529035,
   "n_reference": 532,
   "n_predictions": 500,
   "thresholds": {

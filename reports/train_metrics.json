@@ -1,0 +1,25 @@
+{
+  "candidate": "xgboost",
+  "models": {
+    "logistic_regression": {
+      "cv_roc_auc_mean": 0.6592,
+      "cv_roc_auc_std": 0.0336,
+      "cv_pr_auc_mean": 0.1632,
+      "cv_pr_auc_std": 0.034,
+      "cv_f1_at_threshold": 0.2437,
+      "threshold": 0.6,
+      "n_folds": 5,
+      "run_id": "0e1c247f70384d4796f04b00c76f40c5"
+    },
+    "xgboost": {
+      "cv_roc_auc_mean": 0.6546,
+      "cv_roc_auc_std": 0.023,
+      "cv_pr_auc_mean": 0.1982,
+      "cv_pr_auc_std": 0.0425,
+      "cv_f1_at_threshold": 0.2418,
+      "threshold": 0.35,
+      "n_folds": 5,
+      "run_id": "8dd6699f23ad45fabd2bab5189e9d23b"
+    }
+  }
+}

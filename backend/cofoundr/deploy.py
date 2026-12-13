@@ -17,7 +17,7 @@ import time
 
 import httpx
 
-from cofoundr.config import ROOT
+from cofoundr.config import ROOT, env
 
 COMPOSE = ["docker", "compose", "-f", str(ROOT / "docker-compose.mlops.yml")]
 ENVS = {"staging": {"service": "serving-staging", "port": 8101, "var": "STAGING_TAG"},
@@ -27,7 +27,7 @@ SMOKE = {"customer_id": "smoke-test", "features": {"tenure_days": 400, "price_pc
 
 
 def registry() -> str:
-    return os.environ.get("REGISTRY", "localhost:5001")
+    return env("REGISTRY", "localhost:5001")
 
 
 def image(tag: str) -> str:

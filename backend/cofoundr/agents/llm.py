@@ -1,11 +1,10 @@
 """LLM factory (any OpenAI-compatible endpoint), prompt loading and cost accounting."""
 from __future__ import annotations
 
-import os
 from functools import lru_cache
 from pathlib import Path
 
-from cofoundr.config import get_settings
+from cofoundr.config import env, get_settings
 
 PROMPTS = Path(__file__).with_name("prompts")
 
@@ -33,8 +32,8 @@ def usage_cost(messages: list) -> dict:
         meta = getattr(m, "usage_metadata", None) or {}
         tin += int(meta.get("input_tokens", 0))
         tout += int(meta.get("output_tokens", 0))
-    price_in = float(os.environ.get("LLM_PRICE_IN", "0.15"))     # USD per 1M input tokens
-    price_out = float(os.environ.get("LLM_PRICE_OUT", "0.60"))   # USD per 1M output tokens
+    price_in = float(env("LLM_PRICE_IN", "0.15"))     # USD per 1M input tokens
+    price_out = float(env("LLM_PRICE_OUT", "0.60"))   # USD per 1M output tokens
     return {"input_tokens": tin, "output_tokens": tout, "cost_usd": round(tin / 1e6 * price_in + tout / 1e6 * price_out, 6)}
 
 

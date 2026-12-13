@@ -14,7 +14,6 @@ Schedules:     prefect server start   (UI http://localhost:4200)   then   python
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -24,7 +23,7 @@ import yaml
 from prefect import flow, get_run_logger, task
 from prefect.cache_policies import NO_CACHE
 
-from cofoundr.config import ROOT
+from cofoundr.config import ROOT, env
 from cofoundr.pipeline import STAGES
 from cofoundr.pipeline.common import path, read_json, write_json
 
@@ -32,7 +31,7 @@ STATE = "data/.ingestion_state.json"
 
 
 def _dvc_ready() -> bool:
-    return shutil.which("dvc") is not None and (ROOT / ".dvc").exists() and os.environ.get("USE_DVC", "1") == "1"
+    return shutil.which("dvc") is not None and (ROOT / ".dvc").exists() and env("USE_DVC", "1") == "1"
 
 
 def _run(cmd: list[str] | str, shell: bool = False) -> str:
@@ -97,7 +96,7 @@ def dvc_push() -> str:
 
 
 def _serving_urls() -> list[str]:
-    return [u for u in os.environ.get("SERVING_URLS", "http://localhost:8100,http://localhost:8101").split(",") if u]
+    return [u for u in env("SERVING_URLS", "http://localhost:8100,http://localhost:8101").split(",") if u]
 
 
 @flow(name="training-pipeline", log_prints=True)
@@ -177,7 +176,7 @@ def monitor_task(env: str) -> dict:
 @task(retries=2, retry_delay_seconds=10, cache_policy=NO_CACHE)
 def notify_github(reason: str) -> str:
     """Optional: start the CT workflow on GitHub (repository_dispatch "retrain")."""
-    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    repo, token = env("GITHUB_REPOSITORY"), env("GITHUB_TOKEN")
     if not repo or not token:
         return "GITHUB_REPOSITORY / GITHUB_TOKEN not set: skipped"
     r = httpx.post(f"https://api.github.com/repos/{repo}/dispatches", timeout=20,
@@ -205,9 +204,9 @@ def serve_all() -> None:
     from prefect import serve
 
     serve(
-        training_flow.to_deployment(name="weekly-retraining", cron=os.environ.get("TRAIN_CRON", "0 3 * * 1"), parameters={"reason": "scheduled weekly"}),
-        ingestion_flow.to_deployment(name="ingest-new-data", interval=int(os.environ.get("INGEST_INTERVAL_S", "900"))),
-        monitoring_flow.to_deployment(name="hourly-monitoring", cron=os.environ.get("MONITOR_CRON", "0 * * * *")),
+        training_flow.to_deployment(name="weekly-retraining", cron=env("TRAIN_CRON", "0 3 * * 1"), parameters={"reason": "scheduled weekly"}),
+        ingestion_flow.to_deployment(name="ingest-new-data", interval=int(env("INGEST_INTERVAL_S", "900"))),
+        monitoring_flow.to_deployment(name="hourly-monitoring", cron=env("MONITOR_CRON", "0 * * * *")),
     )
 
 

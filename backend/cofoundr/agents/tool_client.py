@@ -9,23 +9,23 @@ from __future__ import annotations
 
 import asyncio
 import json
-import os
 import threading
 import time
 from typing import Any
 
+from cofoundr.config import env
 from cofoundr.tools.registry import TOOLS, run_tool
 
 
 def transport() -> str:
-    return os.environ.get("TOOL_TRANSPORT", "local")
+    return env("TOOL_TRANSPORT", "local")
 
 
 async def _mcp_call(name: str, args: dict) -> dict:
     from mcp import ClientSession
     from mcp.client.streamable_http import streamablehttp_client
 
-    url = os.environ.get("MCP_URL", "http://localhost:8765/mcp")
+    url = env("MCP_URL", "http://localhost:8765/mcp")
     async with streamablehttp_client(url) as (read, write, _):
         async with ClientSession(read, write) as session:
             await session.initialize()

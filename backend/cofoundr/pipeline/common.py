@@ -3,21 +3,20 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from cofoundr.config import ROOT
+from cofoundr.config import ROOT, env
 
 log = logging.getLogger("cofoundr.pipeline")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
-PARAMS_FILE = Path(os.environ.get("PIPELINE_PARAMS", str(ROOT / "params.yaml")))
+PARAMS_FILE = Path(env("PIPELINE_PARAMS", str(ROOT / "params.yaml")))
 # Root of the pipeline's data/, models/ and reports/ (the repository; the tests use a temporary folder)
-WORKDIR = Path(os.environ.get("PIPELINE_WORKDIR", str(ROOT)))
+WORKDIR = Path(env("PIPELINE_WORKDIR", str(ROOT)))
 MODELS_DIR = WORKDIR / "models"
 REPORTS_DIR = WORKDIR / "reports"
 

@@ -86,9 +86,9 @@ def run() -> dict:
 
             from cofoundr.pipeline.registry import client, set_alias
 
+            c = client()  # also sets the tracking URI, before start_run (never the ./mlruns default)
             with mlflow.start_run(run_id=meta["run_id"]):
                 mlflow.log_metrics({f"test_{k}": v for k, v in m.items()})
-            c = client()
             c.set_model_version_tag(P["registry"]["model_name"], str(meta["model_version"]), "validation_status", "passed" if gate["passed"] else "failed")
             if gate["passed"]:
                 set_alias("staging", meta["model_version"])

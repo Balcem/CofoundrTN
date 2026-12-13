@@ -9,7 +9,6 @@ Interactive documentation: /docs (Swagger UI) and /redoc; schema: /openapi.json.
 from __future__ import annotations
 
 import json
-import os
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -25,11 +24,11 @@ from prometheus_client import CONTENT_TYPE_LATEST, CollectorRegistry, Counter, G
 from prometheus_client.core import GaugeMetricFamily
 from pydantic import BaseModel, ConfigDict, Field
 
-from cofoundr.config import ROOT
+from cofoundr.config import ROOT, env
 from cofoundr.serving.logs import app_logger, append_jsonl, feedback_log_path, log_dir, prediction_log_path
 from cofoundr.serving.model_store import ModelStore
 
-ENV = os.environ.get("APP_ENV", "dev")
+ENV = env("APP_ENV", "dev")
 log = app_logger()
 store = ModelStore()
 
@@ -50,7 +49,7 @@ class MonitoringCollector:
     """Exposes the latest production-monitoring report (drift, live performance) as gauges."""
 
     def collect(self):
-        p = Path(os.environ.get("MONITORING_REPORT", str(ROOT / "reports" / "monitoring" / f"latest_{ENV}.json")))
+        p = Path(env("MONITORING_REPORT", str(ROOT / "reports" / "monitoring" / f"latest_{ENV}.json")))
         info = GaugeMetricFamily("churn_model_info", "Model currently served", labels=["env", "version", "source"])
         if store.current:
             info.add_metric([ENV, store.current.version, store.current.source], 1)

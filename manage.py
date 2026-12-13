@@ -158,6 +158,7 @@ def mlops_init(a) -> None:
         _run_root(["dvc", "init", "-f"])
     remote = a.remote or str((ROOT.parent / "cofoundr-dvc-storage").resolve())
     _run_root(["dvc", "remote", "add", "-d", "-f", "localstorage", remote])
+    (ROOT / "models" / "production").mkdir(parents=True, exist_ok=True)
     incoming = ROOT / "data" / "incoming"
     incoming.mkdir(parents=True, exist_ok=True)
     (incoming / "README.txt").write_text("New labelled batches (CSV). Version with: dvc add data/incoming\n")
