@@ -14,5 +14,6 @@ ignore = ["E501", "B008", "UP007", "B905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["integration: API-level tests (endpoints, payloads, latency); run with -m integration"]
 filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning", "ignore::FutureWarning"]
