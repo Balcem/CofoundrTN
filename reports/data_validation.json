@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "n_rows": 5249,
+  "churn_rate": 0.0892,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "schema",
+      "passed": true,
+      "blocking": true,
+      "detail": "all expected columns present"
+    },
+    {
+      "check": "min_rows",
+      "passed": true,
+      "blocking": true,
+      "detail": "5249 rows (min 500)"
+    },
+    {
+      "check": "missing_values",
+      "passed": true,
+      "blocking": true,
+      "detail": "max missing ratio 0.0000 (max 0.01)"
+    },
+    {
+      "check": "value_ranges",
+      "passed": true,
+      "blocking": true,
+      "detail": "all values in range"
+    },
+    {
+      "check": "binary_label",
+      "passed": true,
+      "blocking": true,
+      "detail": "label values [0, 1]"
+    },
+    {
+      "check": "churn_rate",
+      "passed": true,
+      "blocking": true,
+      "detail": "churn rate 0.089 (expected 0.02-0.6)"
+    },
+    {
+      "check": "duplicates",
+      "passed": true,
+      "blocking": false,
+      "detail": "0 duplicated (customer_id, ref_month, batch)"
+    }
+  ]
+}

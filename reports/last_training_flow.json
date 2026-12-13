@@ -1,0 +1,74 @@
+{
+  "reason": "continuous training: data drift on ['auto_renew', 'activity_pct', 'activity_trend'] (share 43% >= 30%); live ROC-AUC 0.559 < 0.65",
+  "metrics": {
+    "candidate": "xgboost",
+    "model_version": "3",
+    "n_test": 532,
+    "roc_auc": 0.7227,
+    "pr_auc": 0.3616,
+    "f1": 0.2069,
+    "precision": 0.1243,
+    "recall": 0.6176,
+    "positive_rate": 0.0639,
+    "predicted_positive_rate": 0.3177,
+    "threshold": 0.325,
+    "confusion": {
+      "tn": 350,
+      "fp": 148,
+      "fn": 13,
+      "tp": 21
+    },
+    "baseline": {
+      "roc_auc": 0.7198,
+      "pr_auc": 0.1934,
+      "f1": 0.2414
+    }
+  },
+  "gate_passed": true,
+  "promotion": {
+    "promoted": true,
+    "version": "3",
+    "previous": "2",
+    "staging_roc_auc": 0.7227,
+    "previous_roc_auc": 0.7227,
+    "exported": {
+      "model_name": "cofoundr-churn",
+      "model_version": "3",
+      "run_id": "5abb17d6eed04420b3e7b76d554f5059",
+      "threshold": 0.325,
+      "features": [
+        "tenure_days",
+        "price_pct",
+        "auto_renew",
+        "n_cancellations",
+        "activity_pct",
+        "activity_trend",
+        "discount_ratio"
+      ],
+      "metrics": {
+        "roc_auc": 0.7227,
+        "pr_auc": 0.3616,
+        "f1": 0.2069,
+        "precision": 0.1243,
+        "recall": 0.6176,
+        "positive_rate": 0.0639,
+        "predicted_positive_rate": 0.3177,
+        "threshold": 0.325
+      },
+      "exported_at": "2026-12-13T21:44:47+00:00"
+    }
+  },
+  "reload": {
+    "http://serving-prod:8100": {
+      "previous_version": "2",
+      "version": "3",
+      "source": "mlflow:cofoundr-churn@production"
+    },
+    "http://serving-staging:8100": {
+      "previous_version": "2",
+      "version": "3",
+      "source": "mlflow:cofoundr-churn@staging"
+    }
+  },
+  "dvc_push": "dvc not configured: skipped"
+}

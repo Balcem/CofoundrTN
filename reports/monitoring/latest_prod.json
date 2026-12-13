@@ -1,0 +1,111 @@
+{
+  "env": "prod",
+  "generated_at": "2026-12-13T21:42:29+00:00",
+  "generated_ts": 1797198149.5967638,
+  "n_reference": 532,
+  "n_predictions": 500,
+  "thresholds": {
+    "reference": "test",
+    "psi_threshold": 0.2,
+    "ks_pvalue": 0.01,
+    "drift_share_retrain": 0.3,
+    "min_labels_for_performance": 30,
+    "min_live_roc_auc": 0.65
+  },
+  "window": [
+    "2026-12-13T21:25:15.634+00:00",
+    "2026-12-13T21:25:23.344+00:00"
+  ],
+  "feature_drift": [
+    {
+      "feature": "tenure_days",
+      "psi": 0.0005,
+      "ks_statistic": 0.0091,
+      "ks_pvalue": 1.0,
+      "reference_mean": 330.9117,
+      "current_mean": 329.202,
+      "drift": false
+    },
+    {
+      "feature": "price_pct",
+      "psi": 0.0009,
+      "ks_statistic": 0.0095,
+      "ks_pvalue": 1.0,
+      "reference_mean": 0.5012,
+      "current_mean": 0.4965,
+      "drift": false
+    },
+    {
+      "feature": "auto_renew",
+      "psi": 0.868,
+      "ks_statistic": 0.4474,
+      "ks_pvalue": 5.28e-47,
+      "reference_mean": 0.7594,
+      "current_mean": 0.312,
+      "drift": true
+    },
+    {
+      "feature": "n_cancellations",
+      "psi": 0.0,
+      "ks_statistic": 0.0027,
+      "ks_pvalue": 1.0,
+      "reference_mean": 0.2387,
+      "current_mean": 0.236,
+      "drift": false
+    },
+    {
+      "feature": "activity_pct",
+      "psi": 5.4474,
+      "ks_statistic": 0.7155,
+      "ks_pvalue": 7.63e-128,
+      "reference_mean": 0.5979,
+      "current_mean": 0.186,
+      "drift": true
+    },
+    {
+      "feature": "activity_trend",
+      "psi": 3.9922,
+      "ks_statistic": 0.7104,
+      "ks_pvalue": 8.91e-126,
+      "reference_mean": 1.3025,
+      "current_mean": 0.5252,
+      "drift": true
+    },
+    {
+      "feature": "discount_ratio",
+      "psi": 0.0005,
+      "ks_statistic": 0.0086,
+      "ks_pvalue": 1.0,
+      "reference_mean": 0.0771,
+      "current_mean": 0.0786,
+      "drift": false
+    }
+  ],
+  "drifted_features": [
+    "auto_renew",
+    "activity_pct",
+    "activity_trend"
+  ],
+  "drift_share": 0.429,
+  "drift_detected": 1,
+  "prediction_psi": 1.4643,
+  "predicted_churn_rate": 0.812,
+  "reference_churn_rate": 0.0639,
+  "n_labelled": 263,
+  "performance": {
+    "roc_auc": 0.5593,
+    "pr_auc": 0.5143,
+    "f1": 0.6213,
+    "precision": 0.4839,
+    "recall": 0.8678,
+    "actual_churn_rate": 0.4601,
+    "n": 263
+  },
+  "retrain_reasons": [
+    "data drift on ['auto_renew', 'activity_pct', 'activity_trend'] (share 43% >= 30%)",
+    "live ROC-AUC 0.559 < 0.65"
+  ],
+  "retrain_recommended": 1,
+  "status": "retraining recommended",
+  "evidently_html": "reports/monitoring/evidently_prod.html"
+}

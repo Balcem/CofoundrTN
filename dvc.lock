@@ -1,0 +1,118 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python manage.py stage ingest
+    deps:
+    - path: backend/cofoundr/data/generator.py
+      hash: md5
+      md5: 9c1a941ff07478b3f3b833f309294d3f
+      size: 19606
+    - path: backend/cofoundr/ml/features.py
+      hash: md5
+      md5: f9e5b25060539a8f63c253a75030dece
+      size: 10255
+    - path: backend/cofoundr/pipeline/ingest.py
+      hash: md5
+      md5: f3f2bf3f312243fc7f206fa0d945329d
+      size: 2391
+    - path: data/incoming
+      hash: md5
+      md5: 0c859c4cda7e4005146ea38ee89e6aa5.dir
+      size: 65
+      nfiles: 1
+    params:
+      params.yaml:
+        data:
+          source: nexaflow
+          regenerate: false
+          incoming_dir: data/incoming
+          raw_path: data/raw/renewals.csv
+    outs:
+    - path: data/raw/renewals.csv
+      hash: md5
+      md5: 3a092910a0a409d1481e8f46f119ddf0
+      size: 370250
+  validate:
+    cmd: python manage.py stage validate
+    deps:
+    - path: backend/cofoundr/pipeline/validate.py
+      hash: md5
+      md5: ca650f3e2f3efc4ec63295fb3f4ed30a
+      size: 2886
+    - path: data/raw/renewals.csv
+      hash: md5
+      md5: 3a092910a0a409d1481e8f46f119ddf0
+      size: 370250
+    params:
+      params.yaml:
+        validation:
+          min_rows: 500
+          max_missing_ratio: 0.01
+          churn_rate_range:
+          - 0.02
+          - 0.6
+    outs:
+    - path: reports/data_validation.json
+      hash: md5
+      md5: d32c908a73b2376ba6e55c545dbb1136
+      size: 1098
+  featurize:
+    cmd: python manage.py stage featurize
+    deps:
+    - path: backend/cofoundr/pipeline/featurize.py
+      hash: md5
+      md5: a40a53c2da580e48a10beabc9e051236
+      size: 1554
+    - path: data/raw/renewals.csv
+      hash: md5
+      md5: 3a092910a0a409d1481e8f46f119ddf0
+      size: 370250
+    - path: reports/data_validation.json
+      hash: md5
+      md5: d32c908a73b2376ba6e55c545dbb1136
+      size: 1098
+    params:
+      params.yaml:
+        features:
+          list:
+          - tenure_days
+          - price_pct
+          - auto_renew
+          - n_cancellations
+          - activity_pct
+          - activity_trend
+          - discount_ratio
+          activity_trend_clip: 3.0
+          output: data/processed/features.csv
+    outs:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: 513a917375b021c8064bb96456d6574d
+      size: 495047
+  split:
+    cmd: python manage.py stage split
+    deps:
+    - path: backend/cofoundr/pipeline/split.py
+      hash: md5
+      md5: 246711f27c869bb06b166ad2e070cf2c
+      size: 1414
+    - path: data/processed/features.csv
+      hash: md5
+      md5: 513a917375b021c8064bb96456d6574d
+      size: 495047
+    params:
+      params.yaml:
+        split:
+          strategy: temporal
+          test_months: 4
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ec56b6a9d90ec846a17648327951406d
+      size: 50249
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 655f4c411174d8fba4ee76ae7986247f
+      size: 440693
